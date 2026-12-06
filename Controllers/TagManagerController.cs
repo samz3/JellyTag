@@ -26,43 +26,9 @@ public class TagManagerController : ControllerBase
 
     private IReadOnlyList<BaseItem> GetItemListSafe(InternalItemsQuery query)
     {
-        var method = _libraryManager.GetType().GetMethod("GetItemList", new[] { typeof(InternalItemsQuery) });
-        if (method == null)
-        {
-            throw new InvalidOperationException("GetItemList method not found on LibraryManager via reflection.");
-        }
-
-        var resultObj = method.Invoke(_libraryManager, new object[] { query });
-        if (resultObj == null)
-        {
-            return Array.Empty<BaseItem>();
-        }
-
-        if (resultObj is IReadOnlyList<BaseItem> readOnlyList)
-        {
-            return readOnlyList;
-        }
-
-        if (resultObj is IEnumerable<BaseItem> enumerable)
-        {
-            return enumerable.ToList();
-        }
-
-        var itemsProp = resultObj.GetType().GetProperty("Items");
-        if (itemsProp != null)
-        {
-            var itemsVal = itemsProp.GetValue(resultObj);
-            if (itemsVal is IReadOnlyList<BaseItem> propList)
-            {
-                return propList;
-            }
-            if (itemsVal is IEnumerable<BaseItem> propEnumerable)
-            {
-                return propEnumerable.ToList();
-            }
-        }
-
-        throw new InvalidOperationException($"Unsupported return type from GetItemList: {resultObj.GetType().FullName}");
+        // Jellyfin 12: ILibraryManager.GetItemList(InternalItemsQuery) returns
+        // IReadOnlyList<BaseItem> directly. No reflection needed.
+        return _libraryManager.GetItemList(query);
     }
 
     [HttpGet("Libraries")]

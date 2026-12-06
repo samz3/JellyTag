@@ -37,10 +37,10 @@ To access the Tagmanager dashboard, open the installed **JellyTag** plugin detai
 
 ## Compatibility
 
-JellyTag targets **.NET 8** (`net8.0`), ensuring compatibility with:
-- **Jellyfin 10.9.x** (runs on .NET 8)
-- **Jellyfin 10.10.x** (runs on .NET 8)
-- **Jellyfin 10.11.x and newer** (runs on .NET 9, which loads and runs .NET 8 assemblies out of the box)
+- **Version 1.1.0.0** targets **.NET 10** (`net10.0`) and requires **Jellyfin 12.0.0 or newer**.
+  Jellyfin 12 moved to .NET 10 and changed several plugin interfaces, so plugins built for
+  Jellyfin 10.x will not load on Jellyfin 12 until they are retargeted and rebuilt.
+- **Version 1.0.0.0** remains available in the manifest for **Jellyfin 10.11.x** servers.
 
 ---
 
@@ -55,15 +55,15 @@ This method allows you to install and update the plugin with a single click dire
 2. Select the **Repositories** tab.
 3. Click the **+** button to add a new repository:
    - **Repository Name:** `JellyTag Repository`
-   - **Repository URL:** `https://raw.githubusercontent.com/samz3/JellyTag/main/manifest.json`
+   - **Repository URL:** `https://raw.githubusercontent.com/rg-contributions/JellyTag/main/manifest.json`
 4. Click **Save**.
 5. Select the **Catalog** tab. Scroll down or search for **JellyTag**.
-6. Select **JellyTag**, choose version `1.0.0.0`, and click **Install**.
+6. Select **JellyTag**, choose version `1.1.0.0` (for Jellyfin 12), and click **Install**.
 7. Restart your Jellyfin server.
 8. Go to **Dashboard > Plugins > Installed**, select **JellyTag**, and click the **Settings** button to open the dashboard.
 
 ### Method 2: Manual Installation
-1. Download the pre-packaged [JellyTag.zip](https://github.com/samz3/JellyTag/raw/main/JellyTag.zip) directly from the repository.
+1. Download the pre-packaged [JellyTag.zip](https://github.com/rg-contributions/JellyTag/raw/main/JellyTag.zip) directly from the repository.
 2. Navigate to your Jellyfin Server data directory:
    - **Windows (Service):** `C:\ProgramData\Jellyfin\Server\plugins\`
    - **Windows (Portable):** `[YourJellyfinFolder]\plugins\`
@@ -83,14 +83,14 @@ This method allows you to install and update the plugin with a single click dire
 
 ## Build Instructions
 
-To compile the plugin from source, ensure you have the [.NET SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0) or newer installed.
+To compile the plugin from source, ensure you have the [.NET SDK 10.0](https://dotnet.microsoft.com/download/dotnet/10.0) or newer installed.
 
 1. Open your terminal in the repository root directory.
 2. Run the dotnet build command:
    ```powershell
    dotnet build -c Release
    ```
-3. The compiled plugin file `JellyTag.dll` will be generated in `bin/Release/net8.0/JellyTag.dll`.
+3. The compiled plugin file `JellyTag.dll` will be generated in `bin/Release/net10.0/JellyTag.dll`.
 
 ---
 
